@@ -1,0 +1,6 @@
+{
+  "name": "Ajwa Bakery Cafe — Taman Melawati",
+  "description": "Artisan bakery cafe in Taman Melawati, Kuala Lumpur serving handcrafted croissants, naturally fermented sourdough, celebratory cakes, hot cafe meals, and gathering boxes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
