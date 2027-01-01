@@ -22,6 +22,11 @@
     font-family: var(--font-sans);
     background-color: var(--color-canvas);
     color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   h1,

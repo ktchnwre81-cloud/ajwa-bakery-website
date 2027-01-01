@@ -12,6 +12,7 @@ import { SafeImage } from './components/SafeImage';
 import {
   ViewModeToggleBar,
   ViewportPreviewFrame,
+  isPhoneDevice,
   type ViewMode,
 } from './components/ViewModeToggle';
 
@@ -66,14 +67,19 @@ export default function App() {
     [],
   );
 
+  const [onPhone] = useState<boolean>(() => isPhoneDevice());
+
   const [viewport, setViewport] = useState(() => ({
     width: window.innerWidth,
     height: window.innerHeight,
   }));
 
   const [viewMode, setViewMode] = useState<ViewMode>(() =>
-    window.innerWidth < 768 ? 'mobile' : 'desktop',
+    isPhoneDevice() || window.innerWidth < 768 ? 'mobile' : 'desktop',
   );
+
+  const [topBarHeight, setTopBarHeight] = useState(53);
+  const toggleBarRef = useRef<HTMLDivElement | null>(null);
 
   const [bag, setBag] = useState<CartEntry[]>(() => loadSavedBag());
   const [bagOpen, setBagOpen] = useState(false);
@@ -91,10 +97,14 @@ export default function App() {
   useEffect(() => {
     const handleResize = () => {
       setViewport({ width: window.innerWidth, height: window.innerHeight });
+      if (toggleBarRef.current) {
+        setTopBarHeight(toggleBarRef.current.getBoundingClientRect().height);
+      }
     };
+    handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  }, [showPreviewFrame]);
 
   useEffect(() => {
     const handleStorage = (event: StorageEvent) => {
@@ -180,21 +190,31 @@ export default function App() {
 
   if (showPreviewFrame) {
     return (
-      <div className="flex h-screen flex-col overflow-hidden bg-[#FAF9F6] text-[#1A1B18]">
-        <ViewModeToggleBar viewMode={viewMode} onChange={handleChangeViewMode} />
+      <div className="flex h-[100dvh] flex-col overflow-hidden bg-[#FAF9F6] text-[#1A1B18]">
+        <ViewModeToggleBar
+          barRef={toggleBarRef}
+          viewMode={viewMode}
+          onChange={handleChangeViewMode}
+        />
         <ViewportPreviewFrame
           mode={viewMode}
           viewportWidth={viewport.width}
           viewportHeight={viewport.height}
+          topBarHeight={topBarHeight}
+          fullBleed={onPhone && viewMode === 'mobile'}
         />
       </div>
     );
   }
 
   return (
-    <div id="top" className="min-h-screen bg-[#FAF9F6] text-[#1A1B18]">
+    <div id="top" className="min-h-screen overflow-x-clip bg-[#FAF9F6] text-[#1A1B18]">
       {!isFramePreview && (
-        <ViewModeToggleBar viewMode={viewMode} onChange={handleChangeViewMode} />
+        <ViewModeToggleBar
+          barRef={toggleBarRef}
+          viewMode={viewMode}
+          onChange={handleChangeViewMode}
+        />
       )}
       <Navbar cartCount={cartCount} onOpenBag={() => setBagOpen(true)} />
 

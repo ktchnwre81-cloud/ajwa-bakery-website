@@ -67,7 +67,7 @@ export const CAFE_INFO = {
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Ajwa+Bakery+Cafe+Melawati+Square+311G+Lorong+Kedah+Taman+Melawati+53100+Kuala+Lumpur',
   logo: '/assets/aistudio/logo_2acae6e5.jpg',
-  signage: '/assets/aistudio/image_9c45e990_360510d0.jpg',
+  signage: '/src/assets/images/ajwa_signage_clean_1798779672072.jpg',
   instagramHandle: '@ajwabakery.my',
   websiteLabel: 'ajwabakery.my',
 };
