@@ -1,6 +1,5 @@
 export type MenuCategory =
   | 'All'
-  | 'Highlights'
   | 'Pastry'
   | 'Sourdough Bun'
   | 'Cakes & Slices'
@@ -75,7 +74,6 @@ export const CAFE_INFO = {
 
 export const MENU_CATEGORIES: MenuCategory[] = [
   'All',
-  'Highlights',
   'Pastry',
   'Sourdough Bun',
   'Cakes & Slices',
@@ -85,30 +83,6 @@ export const MENU_CATEGORIES: MenuCategory[] = [
 ];
 
 export const MENU_ITEMS: MenuItem[] = [
-  // Highlights / Desserts
-  {
-    id: 'cakesicles',
-    name: 'Cakesicles',
-    category: 'Highlights',
-    price: 7.5,
-    description: 'Indulge in decadent, handcrafted cake bites dipped in rich chocolate.',
-    image: '/assets/aistudio/unnamed__6__fc8d9bd1.webp',
-    imageAlt: 'Handcrafted chocolate-dipped cakesicles paired with croissants in bakery boxes',
-    featured: true,
-    note: 'Available for pickup or delivery',
-  },
-  {
-    id: 'cream-puff',
-    name: 'Cream Puff',
-    category: 'Highlights',
-    price: 16.5,
-    description: '6 pcs soft choux cream puffs filled generously with smooth vanilla custard.',
-    image: '/assets/aistudio/unnamed__12__5d6ef184.webp',
-    imageAlt: 'Tray of fresh handcrafted mini tarts and bakery pastries ready for glazing',
-    featured: true,
-    note: '6 pcs per box',
-  },
-
   // Pastry
   {
     id: 'ribbon-pastry',
@@ -340,8 +314,8 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 19.5,
     description:
       'Layers of tender pasta, savory chicken, rich marinara, and melted cheese baked to perfection.',
-    image: '/assets/aistudio/unnamed__8__962fbd3e.webp',
-    imageAlt: 'Savory tomato pasta served warm in a deep white ceramic bowl',
+    image: '/assets/aistudio/image_35e76add_45d2cffe.jpg',
+    imageAlt: 'Baked chicken lasagna in a foil tray topped with melted golden cheese and herbs',
   },
   {
     id: 'cheesy-beef-shakshuka-croissant',
@@ -350,8 +324,8 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 23.0,
     description:
       'Savory minced beef in spiced tomato sauce with melted cheese and egg, served with a warm flaky croissant.',
-    image: '/assets/aistudio/unnamed__7__c262596c.webp',
-    imageAlt: 'Warm cafe tray featuring creamy soup and thick-cut garlic sourdough bread',
+    image: '/assets/aistudio/image_af922af3_df0cbec5.jpg',
+    imageAlt: 'Spiced tomato beef shakshuka topped with egg served alongside a flaky croissant and butter on a wooden board',
     featured: true,
   },
 

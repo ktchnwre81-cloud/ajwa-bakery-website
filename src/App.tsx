@@ -9,6 +9,11 @@ import { ReviewsAndVisitSection } from './components/ReviewsAndVisitSection';
 import { OrderBagDrawer, type CartEntry } from './components/OrderBagDrawer';
 import { BoardsLightbox } from './components/BoardsLightbox';
 import { SafeImage } from './components/SafeImage';
+import {
+  ViewModeToggleBar,
+  ViewportPreviewFrame,
+  type ViewMode,
+} from './components/ViewModeToggle';
 
 const STORAGE_KEY = 'ajwa_melawati_bag_v1';
 
@@ -56,12 +61,50 @@ function loadSavedBag(): CartEntry[] {
 }
 
 export default function App() {
+  const isFramePreview = useMemo(
+    () => new URLSearchParams(window.location.search).get('preview') === 'frame',
+    [],
+  );
+
+  const [viewport, setViewport] = useState(() => ({
+    width: window.innerWidth,
+    height: window.innerHeight,
+  }));
+
+  const [viewMode, setViewMode] = useState<ViewMode>(() =>
+    window.innerWidth < 768 ? 'mobile' : 'desktop',
+  );
+
   const [bag, setBag] = useState<CartEntry[]>(() => loadSavedBag());
   const [bagOpen, setBagOpen] = useState(false);
   const [heroIndex, setHeroIndex] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [recentlyAddedId, setRecentlyAddedId] = useState<string | null>(null);
   const timerRef = useRef<number | null>(null);
+
+  const isNarrowViewport = viewport.width < 768;
+  const showPreviewFrame =
+    !isFramePreview &&
+    ((viewMode === 'mobile' && !isNarrowViewport) ||
+      (viewMode === 'desktop' && isNarrowViewport));
+
+  useEffect(() => {
+    const handleResize = () => {
+      setViewport({ width: window.innerWidth, height: window.innerHeight });
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  useEffect(() => {
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === STORAGE_KEY) {
+        setBag(loadSavedBag());
+      }
+    };
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
+  }, []);
 
   useEffect(() => {
     try {
@@ -78,6 +121,11 @@ export default function App() {
       }
     };
   }, []);
+
+  const handleChangeViewMode = (nextMode: ViewMode) => {
+    setBag(loadSavedBag());
+    setViewMode(nextMode);
+  };
 
   const cartCount = useMemo(() => bag.reduce((sum, item) => sum + item.quantity, 0), [bag]);
 
@@ -130,8 +178,24 @@ export default function App() {
 
   const activeSlide = HERO_SLIDES[heroIndex];
 
+  if (showPreviewFrame) {
+    return (
+      <div className="flex h-screen flex-col overflow-hidden bg-[#FAF9F6] text-[#1A1B18]">
+        <ViewModeToggleBar viewMode={viewMode} onChange={handleChangeViewMode} />
+        <ViewportPreviewFrame
+          mode={viewMode}
+          viewportWidth={viewport.width}
+          viewportHeight={viewport.height}
+        />
+      </div>
+    );
+  }
+
   return (
     <div id="top" className="min-h-screen bg-[#FAF9F6] text-[#1A1B18]">
+      {!isFramePreview && (
+        <ViewModeToggleBar viewMode={viewMode} onChange={handleChangeViewMode} />
+      )}
       <Navbar cartCount={cartCount} onOpenBag={() => setBagOpen(true)} />
 
       <main>
