@@ -62,7 +62,7 @@ export function ReviewsAndVisitSection() {
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
             {REVIEWS.map((review) => (
               <figure
                 key={review.id}
@@ -131,17 +131,59 @@ export function ReviewsAndVisitSection() {
                   </div>
 
                   <div className="grid grid-cols-[5.5rem_1fr] gap-4">
-                    <dt className="font-medium text-[#585B52]">Phone</dt>
+                    <dt className="pt-1 font-medium text-[#585B52]">Phone</dt>
                     <dd>
-                      <a
-                        href={CAFE_INFO.phoneHref}
-                        className="tabular-nums font-semibold text-[#183D2A] underline-offset-4 hover:underline"
-                      >
-                        {CAFE_INFO.phoneDisplay}
-                      </a>
-                      <p className="mt-1 text-xs text-[#585B52]">
-                        Sister outlet: {CAFE_INFO.sisterOutlet}
-                      </p>
+                      <div className="grid max-w-sm grid-cols-2 gap-3">
+                        <figure className="overflow-hidden rounded-md border border-[#E4E2DA] bg-white">
+                          <div className="aspect-[3/4] w-full overflow-hidden bg-[#F2F1EC]">
+                            <SafeImage
+                              src="/assets/aistudio/melawati_21e2a2d1.webp"
+                              alt="Ajwa Bakery Taman Melawati storefront with yellow signage reading Kafe, Pastri, Sourdough"
+                              loading="eager"
+                              className="h-full w-full object-cover object-center"
+                            />
+                          </div>
+                          <figcaption className="border-t border-[#E4E2DA] px-2.5 py-2">
+                            <a
+                              href="tel:+60138040530"
+                              className="flex flex-col gap-0.5 text-[#1A1B18] transition-colors hover:text-[#183D2A]"
+                            >
+                              <span className="text-[11px] font-semibold leading-tight">
+                                Taman Melawati
+                              </span>
+                              <span className="inline-flex items-center gap-1 tabular-nums text-[11px] font-medium text-[#183D2A]">
+                                <Phone className="h-2.5 w-2.5 shrink-0" strokeWidth={1.75} />
+                                <span>013-804 0530</span>
+                              </span>
+                            </a>
+                          </figcaption>
+                        </figure>
+
+                        <figure className="overflow-hidden rounded-md border border-[#E4E2DA] bg-white">
+                          <div className="aspect-[3/4] w-full overflow-hidden bg-[#F2F1EC]">
+                            <SafeImage
+                              src="/assets/aistudio/k.daman_58171c78.webp"
+                              alt="Ajwa Bakery Kota Damansara storefront with yellow signage reading Pastri & Kopi"
+                              loading="eager"
+                              className="h-full w-full object-cover object-center"
+                            />
+                          </div>
+                          <figcaption className="border-t border-[#E4E2DA] px-2.5 py-2">
+                            <a
+                              href="tel:+60122340530"
+                              className="flex flex-col gap-0.5 text-[#1A1B18] transition-colors hover:text-[#183D2A]"
+                            >
+                              <span className="text-[11px] font-semibold leading-tight">
+                                Kota Damansara
+                              </span>
+                              <span className="inline-flex items-center gap-1 tabular-nums text-[11px] font-medium text-[#183D2A]">
+                                <Phone className="h-2.5 w-2.5 shrink-0" strokeWidth={1.75} />
+                                <span>012-234 0530</span>
+                              </span>
+                            </a>
+                          </figcaption>
+                        </figure>
+                      </div>
                     </dd>
                   </div>
 

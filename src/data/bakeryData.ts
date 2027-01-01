@@ -421,7 +421,7 @@ export const REVIEWS: ReviewItem[] = [
     author: 'R Q',
     meta: 'Cafe Guest',
     timeAgo: 'Recent review',
-    rating: 4,
+    rating: 5,
     quote:
       'Lovely cafe with a cute and cozy atmosphere. The cakes, croissants, and pastries were enjoyable, and the overall experience was pleasant. Great spot for relaxing or catching up with friends — I’d happily visit again.',
     details: 'Ambiance & Pastries · Noted request for even more savory variety',
