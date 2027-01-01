@@ -165,8 +165,10 @@ export function MenuSection({
                     >
                       <div className="aspect-[4/3] w-full overflow-hidden bg-[#F2F1EC]">
                         <SafeImage
+                          key={item.image}
                           src={item.image!}
                           alt={item.imageAlt ?? item.name}
+                          loading="eager"
                           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                         />
                       </div>

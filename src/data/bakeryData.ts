@@ -277,8 +277,8 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 17.5,
     description:
       'A vibrant, multi-layered cake bursting with fruity flavors and topped with a creamy frosting.',
-    image: '/assets/aistudio/unnamed__16__271c2423.webp',
-    imageAlt: 'Layered frosted cake slice finished with rich golden caramel glaze',
+    image: '/assets/aistudio/unnamed_9dd2621b.webp',
+    imageAlt: 'Colorful six-layer rainbow cake slice with creamy white frosting',
     note: 'Slice cake',
   },
 
