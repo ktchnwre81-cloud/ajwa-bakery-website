@@ -116,11 +116,6 @@ export function ReviewsAndVisitSection() {
 
                 <dl className="mt-8 space-y-5 border-y border-[#E4E2DA] py-6 text-sm">
                   <div className="grid grid-cols-[5.5rem_1fr] gap-4">
-                    <dt className="font-medium text-[#585B52]">Address</dt>
-                    <dd className="leading-relaxed text-[#1A1B18]">{CAFE_INFO.address}</dd>
-                  </div>
-
-                  <div className="grid grid-cols-[5.5rem_1fr] gap-4">
                     <dt className="font-medium text-[#585B52]">Hours</dt>
                     <dd className="text-[#1A1B18]">
                       <span className="font-semibold">{CAFE_INFO.hoursPrimary}</span>
@@ -131,58 +126,61 @@ export function ReviewsAndVisitSection() {
                   </div>
 
                   <div className="grid grid-cols-[5.5rem_1fr] gap-4">
-                    <dt className="pt-1 font-medium text-[#585B52]">Phone</dt>
-                    <dd>
-                      <div className="grid max-w-sm grid-cols-2 gap-3">
-                        <figure className="overflow-hidden rounded-md border border-[#E4E2DA] bg-white">
-                          <div className="aspect-[3/4] w-full overflow-hidden bg-[#F2F1EC]">
-                            <SafeImage
-                              src="/assets/aistudio/melawati_21e2a2d1.webp"
-                              alt="Ajwa Bakery Taman Melawati storefront with yellow signage reading Kafe, Pastri, Sourdough"
-                              loading="eager"
-                              className="h-full w-full object-cover object-center"
-                            />
-                          </div>
-                          <figcaption className="border-t border-[#E4E2DA] px-2.5 py-2">
+                    <dt className="pt-1 font-medium leading-snug text-[#585B52]">
+                      Phone
+                      <span className="block">and Address</span>
+                    </dt>
+                    <dd className="space-y-3">
+                      <div className="flex items-center gap-4 rounded-md border border-[#E4E2DA] bg-white p-2.5">
+                        <div className="aspect-[3/4] w-24 shrink-0 overflow-hidden rounded border border-[#E4E2DA] bg-[#F2F1EC] sm:w-28">
+                          <SafeImage
+                            src="/assets/aistudio/melawati_21e2a2d1.webp"
+                            alt="Ajwa Bakery Taman Melawati storefront with yellow signage reading Kafe, Pastri, Sourdough"
+                            loading="eager"
+                            className="h-full w-full object-cover object-center"
+                          />
+                        </div>
+                        <div className="min-w-0 flex-1 space-y-2">
+                          <p className="text-xs leading-relaxed text-[#585B52]">
+                            Melawati Square, 311G, Lorong Kedah, Taman Melawati, 53100 Kuala Lumpur, Federal Territory of Kuala Lumpur
+                          </p>
+                          <div>
+                            <p className="text-xs font-semibold text-[#1A1B18]">Taman Melawati</p>
                             <a
                               href="tel:+60138040530"
-                              className="flex flex-col gap-0.5 text-[#1A1B18] transition-colors hover:text-[#183D2A]"
+                              className="mt-0.5 inline-flex items-center gap-1.5 tabular-nums text-xs font-semibold text-[#183D2A] underline-offset-4 hover:underline"
                             >
-                              <span className="text-[11px] font-semibold leading-tight">
-                                Taman Melawati
-                              </span>
-                              <span className="inline-flex items-center gap-1 tabular-nums text-[11px] font-medium text-[#183D2A]">
-                                <Phone className="h-2.5 w-2.5 shrink-0" strokeWidth={1.75} />
-                                <span>013-804 0530</span>
-                              </span>
+                              <Phone className="h-3 w-3 shrink-0" strokeWidth={1.75} />
+                              <span>013-804 0530</span>
                             </a>
-                          </figcaption>
-                        </figure>
-
-                        <figure className="overflow-hidden rounded-md border border-[#E4E2DA] bg-white">
-                          <div className="aspect-[3/4] w-full overflow-hidden bg-[#F2F1EC]">
-                            <SafeImage
-                              src="/assets/aistudio/k.daman_58171c78.webp"
-                              alt="Ajwa Bakery Kota Damansara storefront with yellow signage reading Pastri & Kopi"
-                              loading="eager"
-                              className="h-full w-full object-cover object-center"
-                            />
                           </div>
-                          <figcaption className="border-t border-[#E4E2DA] px-2.5 py-2">
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-4 rounded-md border border-[#E4E2DA] bg-white p-2.5">
+                        <div className="aspect-[3/4] w-24 shrink-0 overflow-hidden rounded border border-[#E4E2DA] bg-[#F2F1EC] sm:w-28">
+                          <SafeImage
+                            src="/assets/aistudio/k.daman_58171c78.webp"
+                            alt="Ajwa Bakery Kota Damansara storefront with yellow signage reading Pastri & Kopi"
+                            loading="eager"
+                            className="h-full w-full object-cover object-center"
+                          />
+                        </div>
+                        <div className="min-w-0 flex-1 space-y-2">
+                          <p className="text-xs leading-relaxed text-[#585B52]">
+                            15-G, Jalan Cecawi 6/33, Seksyen 6 Kota Damansara, 47810 Petaling Jaya, Selangor
+                          </p>
+                          <div>
+                            <p className="text-xs font-semibold text-[#1A1B18]">Kota Damansara</p>
                             <a
                               href="tel:+60122340530"
-                              className="flex flex-col gap-0.5 text-[#1A1B18] transition-colors hover:text-[#183D2A]"
+                              className="mt-0.5 inline-flex items-center gap-1.5 tabular-nums text-xs font-semibold text-[#183D2A] underline-offset-4 hover:underline"
                             >
-                              <span className="text-[11px] font-semibold leading-tight">
-                                Kota Damansara
-                              </span>
-                              <span className="inline-flex items-center gap-1 tabular-nums text-[11px] font-medium text-[#183D2A]">
-                                <Phone className="h-2.5 w-2.5 shrink-0" strokeWidth={1.75} />
-                                <span>012-234 0530</span>
-                              </span>
+                              <Phone className="h-3 w-3 shrink-0" strokeWidth={1.75} />
+                              <span>012-234 0530</span>
                             </a>
-                          </figcaption>
-                        </figure>
+                          </div>
+                        </div>
                       </div>
                     </dd>
                   </div>
